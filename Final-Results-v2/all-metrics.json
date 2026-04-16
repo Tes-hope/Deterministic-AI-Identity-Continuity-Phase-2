@@ -1,0 +1,371 @@
+{
+  "simulation_time": 44.5,
+  "baseline": {
+    "throughput_mbps": 0,
+    "latency_ms": 0,
+    "packet_loss_percent": 0
+  },
+  "scenarios": [
+    {
+      "name": "Baseline Failure",
+      "failure_type": "Duplicate Agents (Split-Brain)",
+      "downtime_s": 11,
+      "throughput_degradation_percent": 0,
+      "latency_increase_ms": 0,
+      "packet_loss_percent": 6.58463,
+      "verification_events": 0,
+      "verification_successes": 0
+    },
+    {
+      "name": "Node Crash",
+      "failure_type": "Crash + Recovery",
+      "downtime_s": 2,
+      "throughput_degradation_percent": 0,
+      "latency_increase_ms": 0,
+      "packet_loss_percent": 0,
+      "verification_events": 1,
+      "verification_successes": 1
+    },
+    {
+      "name": "Agent Migration",
+      "failure_type": "Migration",
+      "downtime_s": 0,
+      "throughput_degradation_percent": 0,
+      "latency_increase_ms": 0,
+      "packet_loss_percent": 40.5898,
+      "verification_events": 1,
+      "verification_successes": 1
+    },
+    {
+      "name": "Process Restart",
+      "failure_type": "Restart",
+      "downtime_s": 0,
+      "throughput_degradation_percent": 0,
+      "latency_increase_ms": 0,
+      "packet_loss_percent": 38.3111,
+      "verification_events": 1,
+      "verification_successes": 1
+    }
+  ],
+  "handover_summary": {
+    "total_handovers_started": 0,
+    "failed_handovers": 0,
+    "failure_rate_percent": 0,
+    "successful_handovers": 0,
+    "avg_interruption_time_ms": 0,
+    "avg_throughput_during_mbps": 0,
+    "avg_packet_loss_during_percent": 0,
+    "avg_verification_latency_during_ms": 0,
+    "avg_verification_latency_after_ms": 0
+  },
+  "handovers": [
+  ],
+  "verification_events": [
+    { "time": 34, "success": true, "latency_ms": 8.72245 },
+    { "time": 37, "success": true, "latency_ms": 2.02069 },
+    { "time": 42, "success": true, "latency_ms": 9.36762 }
+  ],
+  "detailed_metrics": [
+    {
+      "timestamp": 2,
+      "scenario": "Traffic Start",
+      "throughput_mbps": 0,
+      "latency_ms": 0,
+      "packet_loss_percent": 0,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 2,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 0,
+      "latency_ms": 0,
+      "packet_loss_percent": 0,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 3,
+      "scenario": "Baseline Stable",
+      "throughput_mbps": 0,
+      "latency_ms": 0,
+      "packet_loss_percent": 0,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 4,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 0.588,
+      "latency_ms": 1337.12,
+      "packet_loss_percent": 0,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 6,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 0.042,
+      "latency_ms": 1464.12,
+      "packet_loss_percent": 0,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 6,
+      "scenario": "Baseline Failure – Mid",
+      "throughput_mbps": 0,
+      "latency_ms": 1464.12,
+      "packet_loss_percent": 0,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 8,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 2.766,
+      "latency_ms": 4030.59,
+      "packet_loss_percent": 13.255,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 10,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 2.304,
+      "latency_ms": 4899.48,
+      "packet_loss_percent": 15,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 11,
+      "scenario": "Baseline Failure – End",
+      "throughput_mbps": 13.32,
+      "latency_ms": 6432.85,
+      "packet_loss_percent": 13.1693,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 12,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 0.636,
+      "latency_ms": 6478.83,
+      "packet_loss_percent": 24.589,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 14,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 7.452,
+      "latency_ms": 7765.36,
+      "packet_loss_percent": 22.0099,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 16,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 5.70539,
+      "latency_ms": 8829.08,
+      "packet_loss_percent": 37.1382,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 18,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 1.602,
+      "latency_ms": 9148.32,
+      "packet_loss_percent": 38.7324,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 20,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 9.024,
+      "latency_ms": 10991.3,
+      "packet_loss_percent": 35.0851,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 22,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 0.372,
+      "latency_ms": 11068.8,
+      "packet_loss_percent": 38.0909,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 24,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 2.98911,
+      "latency_ms": 11715.4,
+      "packet_loss_percent": 43.1542,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 26,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 6.70837,
+      "latency_ms": 13235.2,
+      "packet_loss_percent": 43.4026,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 28,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 8.16,
+      "latency_ms": 14708.7,
+      "packet_loss_percent": 39.9112,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 30,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 7.11016,
+      "latency_ms": 15981.2,
+      "packet_loss_percent": 45.11,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 32,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 2.964,
+      "latency_ms": 16473.7,
+      "packet_loss_percent": 44.0849,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 32,
+      "scenario": "Crash – During",
+      "throughput_mbps": 0,
+      "latency_ms": 16473.7,
+      "packet_loss_percent": 44.0849,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 34,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 13.993,
+      "latency_ms": 18751.1,
+      "packet_loss_percent": 40.3266,
+      "verification_events": 0,
+      "verification_success": false
+    },
+    {
+      "timestamp": 34,
+      "scenario": "Continuity Success – Crash Recovery",
+      "throughput_mbps": 0,
+      "latency_ms": 18751.1,
+      "packet_loss_percent": 40.3266,
+      "verification_events": 1,
+      "verification_success": true
+    },
+    {
+      "timestamp": 36,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 10.968,
+      "latency_ms": 20197.2,
+      "packet_loss_percent": 38.7192,
+      "verification_events": 1,
+      "verification_success": true
+    },
+    {
+      "timestamp": 37,
+      "scenario": "Migration – Start",
+      "throughput_mbps": 7.23549,
+      "latency_ms": 20670.4,
+      "packet_loss_percent": 40.5898,
+      "verification_events": 1,
+      "verification_success": true
+    },
+    {
+      "timestamp": 38,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 17.472,
+      "latency_ms": 21769.7,
+      "packet_loss_percent": 38.7658,
+      "verification_events": 2,
+      "verification_success": true
+    },
+    {
+      "timestamp": 38,
+      "scenario": "Continuity Success – Migration",
+      "throughput_mbps": 0,
+      "latency_ms": 21769.7,
+      "packet_loss_percent": 38.7658,
+      "verification_events": 2,
+      "verification_success": true
+    },
+    {
+      "timestamp": 40,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 10.986,
+      "latency_ms": 22973.1,
+      "packet_loss_percent": 38.4849,
+      "verification_events": 2,
+      "verification_success": true
+    },
+    {
+      "timestamp": 42,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 6.03,
+      "latency_ms": 23600.7,
+      "packet_loss_percent": 38.3111,
+      "verification_events": 2,
+      "verification_success": true
+    },
+    {
+      "timestamp": 42,
+      "scenario": "Restart – Start",
+      "throughput_mbps": 0,
+      "latency_ms": 23600.7,
+      "packet_loss_percent": 38.3111,
+      "verification_events": 2,
+      "verification_success": true
+    },
+    {
+      "timestamp": 43,
+      "scenario": "Continuity Success – Process Restart",
+      "throughput_mbps": 1.14,
+      "latency_ms": 23670.9,
+      "packet_loss_percent": 38.5776,
+      "verification_events": 3,
+      "verification_success": true
+    },
+    {
+      "timestamp": 44,
+      "scenario": "Periodic Check",
+      "throughput_mbps": 5.052,
+      "latency_ms": 24016.4,
+      "packet_loss_percent": 38.6158,
+      "verification_events": 3,
+      "verification_success": true
+    },
+    {
+      "timestamp": 44.5,
+      "scenario": "Final",
+      "throughput_mbps": 0,
+      "latency_ms": 24016.4,
+      "packet_loss_percent": 38.6158,
+      "verification_events": 3,
+      "verification_success": true
+    }
+  ],
+  "total_verification_events": 3,
+  "total_verification_successes": 3,
+  "total_verification_failures": 0,
+  "verification_success_rate_percent": 100
+}

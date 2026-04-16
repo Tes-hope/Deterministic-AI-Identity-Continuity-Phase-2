@@ -1,0 +1,22 @@
+NETANIM VISUALIZATION GUIDE
+===========================
+
+COLOR LEGEND:
+  Purple - gNB: JMC-Origin Twin Agent (ACTIVE)
+  Lime Green - Primary Edge: Aegis-RAN (ACTIVE)
+  Red - CRASH - node failed
+  Dark Gray - OFFLINE - agent terminated
+  Bright Green - REAPPEARED - identity unchanged
+  Gold - MIGRATING - moving to secondary
+  Magenta - DUPLICATE AGENT - split-brain condition
+  Gray - JMC-Origin OFFLINE
+
+EVENT TIMELINE:
+  t = 1-11s: Baseline Failure - Both edge nodes MAGENTA
+  t = 20.0s: Node Crash - Primary edge RED
+  t = 22.0s: Recovery Verified - BRIGHT GREEN
+  t = 25.0s: Agent Migration - GOLD
+  t = 30.0s: Process Restart - RED → BRIGHT GREEN
+  t = 35.0s: Full Teardown - RED → DARK GRAY
+  t = 37.0s: Redeploy - BRIGHT GREEN
+  t = 40-45s: Network Partition - gNB GRAY, both edges MAGENTA

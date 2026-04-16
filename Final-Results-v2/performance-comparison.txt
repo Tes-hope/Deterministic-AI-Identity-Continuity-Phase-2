@@ -1,0 +1,38 @@
+DETERMINISTIC AI IDENTITY CONTINUITY - PHASE 1 VALIDATION
+==============================================================
+Performance Comparison: Baseline Failure vs Continuity Success
+==============================================================
+
+Baseline Performance (Normal Operation):
+  Throughput: 0 Mbps
+  Latency: 0 ms
+  Packet Loss: 0%
+
+Scenario: Baseline Failure (Duplicate Agents (Split-Brain))
+  Downtime: 11 s
+  Throughput: 6.66 Mbps (-0% vs baseline)
+  Latency: 3948.48 ms (+0 ms vs baseline)
+  Packet Loss: 6.58463%
+  Verification Events: 0 (Successes: 0)
+
+Scenario: Node Crash (Crash + Recovery)
+  Downtime: 2 s
+  Throughput: 0 Mbps (-0% vs baseline)
+  Latency: 0 ms (+0 ms vs baseline)
+  Packet Loss: 0%
+  Verification Events: 1 (Successes: 1)
+
+Scenario: Agent Migration (Migration)
+  Downtime: 0 s
+  Throughput: 7.23549 Mbps (-0% vs baseline)
+  Latency: 20670.4 ms (+0 ms vs baseline)
+  Packet Loss: 40.5898%
+  Verification Events: 1 (Successes: 1)
+
+Scenario: Process Restart (Restart)
+  Downtime: 0 s
+  Throughput: 0 Mbps (-0% vs baseline)
+  Latency: 23600.7 ms (+0 ms vs baseline)
+  Packet Loss: 38.3111%
+  Verification Events: 1 (Successes: 1)
+

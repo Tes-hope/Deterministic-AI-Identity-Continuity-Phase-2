@@ -1,0 +1,79 @@
+  Serving gNB NodeId: 0
+  RSRP: -111.719663 dBm
+  RSRP factor: 1.492465
+  gNB 0 BWP 0 macAvgBps=0.000000 bps capacity≈37500000.000000 bps util=0.000000
+  Final price (service × RSRP × resources): 1.343219
+Flow 1 [Low Latency] 1.0.0.2:49153 -> 7.0.0.2:1134 proto UDP
+  Tx Packets: 450
+  Tx Bytes:   102600
+  TxOffered:  0.182400 Mbps
+  Rx Bytes:   102600
+  Throughput: 0.182400 Mbps
+  Mean delay:  3.576821 ms
+  Mean jitter: 0.213650 ms
+  Rx Packets: 450
+
+  Serving gNB NodeId: 0
+  RSRP: -104.781432 dBm
+  RSRP factor: 1.460111
+  gNB 0 BWP 0 macAvgBps=0.000000 bps capacity≈37500000.000000 bps util=0.000000
+  Final price (service × RSRP × resources): 1.314100
+Flow 2 [Low Latency] 1.0.0.2:49154 -> 7.0.0.3:1135 proto UDP
+  Tx Packets: 450
+  Tx Bytes:   102600
+  TxOffered:  0.182400 Mbps
+  Rx Bytes:   102600
+  Throughput: 0.182400 Mbps
+  Mean delay:  3.341902 ms
+  Mean jitter: 0.036825 ms
+  Rx Packets: 450
+
+  Serving gNB NodeId: 0
+  RSRP: -115.649232 dBm
+  RSRP factor: 1.497152
+  gNB 0 BWP 0 macAvgBps=0.000000 bps capacity≈37500000.000000 bps util=0.000000
+  Final price (service × RSRP × resources): 0.449146
+Flow 3 [Voice] 1.0.0.2:49155 -> 7.0.0.4:1335 proto UDP
+  Tx Packets: 225
+  Tx Bytes:   42300
+  TxOffered:  0.075200 Mbps
+  Rx Bytes:   42300
+  Throughput: 0.075200 Mbps
+  Mean delay:  3.670155 ms
+  Mean jitter: 0.542540 ms
+  Rx Packets: 225
+
+  Serving gNB NodeId: 0
+  RSRP: -91.140796 dBm
+  RSRP factor: 1.137959
+  gNB 0 BWP 0 macAvgBps=0.000000 bps capacity≈37500000.000000 bps util=0.000000
+  Final price (service × RSRP × resources): 0.796571
+Flow 4 [Video] 1.0.0.2:49156 -> 7.0.0.5:1536 proto UDP
+  Tx Packets: 1348
+  Tx Bytes:   1725440
+  TxOffered:  3.067449 Mbps
+  Rx Bytes:   1724160
+  Throughput: 3.065173 Mbps
+  Mean delay:  3.122856 ms
+  Mean jitter: 0.454885 ms
+  Rx Packets: 1347
+
+  Serving gNB NodeId: 0
+  RSRP: -53.936423 dBm
+  RSRP factor: 1.000017
+  gNB 0 BWP 0 macAvgBps=0.000000 bps capacity≈37500000.000000 bps util=0.000000
+  Final price (service × RSRP × resources): 0.700012
+Flow 5 [Video] 1.0.0.2:49157 -> 7.0.0.6:1537 proto UDP
+  Tx Packets: 1348
+  Tx Bytes:   1725440
+  TxOffered:  3.067449 Mbps
+  Rx Bytes:   1724160
+  Throughput: 3.065173 Mbps
+  Mean delay:  2.899027 ms
+  Mean jitter: 0.450881 ms
+  Rx Packets: 1347
+
+
+
+  Mean flow throughput: 1.314069 Mbps
+  Mean flow delay: 3.322153 ms

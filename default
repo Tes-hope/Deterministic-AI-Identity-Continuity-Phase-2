@@ -1,0 +1,226 @@
+  Serving gNB NodeId: 1
+ RSRP: -49.104572 dBm
+ RSRP factor: 1.000005
+  gNB 1 BWP 0 offered_avg(theoretical)=3640000.000000 bps
+ macAvgBps(actual)=0.000000 bps
+ capacity≈0.000000 bps
+ util=0.000000
+ resourceFactor=1.000000
+  PRBs≈79 used≈0.000000 (0.000000%)
+  Final price (service × RSRP × resources): 0.900005
+  Final price (service X RSRP): 0.900005
+Flow 1 [Low Latency] (1.0.0.2:49153 -> 7.0.0.2:1134) proto UDP
+  Tx Packets: 150
+  Tx Bytes:   34200
+  TxOffered:  0.182400 Mbps
+  Rx Bytes:   34200
+  Throughput: 0.182400 Mbps
+  Mean delay:  3.603329 ms
+  Mean jitter:  0.074762 ms
+  Rx Packets: 150
+
+  Serving gNB NodeId: 1
+ RSRP: -50.086392 dBm
+ RSRP factor: 1.000007
+  gNB 1 BWP 0 offered_avg(theoretical)=3640000.000000 bps
+ macAvgBps(actual)=0.000000 bps
+ capacity≈0.000000 bps
+ util=0.000000
+ resourceFactor=1.000000
+  PRBs≈79 used≈0.000000 (0.000000%)
+  Final price (service × RSRP × resources): 0.900006
+  Final price (service X RSRP): 0.900006
+Flow 2 [Low Latency] (1.0.0.2:49154 -> 7.0.0.3:1135) proto UDP
+  Tx Packets: 150
+  Tx Bytes:   34200
+  TxOffered:  0.182400 Mbps
+  Rx Bytes:   34200
+  Throughput: 0.182400 Mbps
+  Mean delay:  3.449520 ms
+  Mean jitter:  0.084285 ms
+  Rx Packets: 150
+
+  Serving gNB NodeId: 1
+ RSRP: -111.362426 dBm
+ RSRP factor: 1.491773
+  gNB 1 BWP 0 offered_avg(theoretical)=3640000.000000 bps
+ macAvgBps(actual)=0.000000 bps
+ capacity≈0.000000 bps
+ util=0.000000
+ resourceFactor=1.000000
+  PRBs≈79 used≈0.000000 (0.000000%)
+  Final price (service × RSRP × resources): 1.342596
+  Final price (service X RSRP): 1.342596
+Flow 3 [Low Latency] (1.0.0.2:49155 -> 7.0.0.4:1136) proto UDP
+  Tx Packets: 150
+  Tx Bytes:   34200
+  TxOffered:  0.182400 Mbps
+  Rx Bytes:   34200
+  Throughput: 0.182400 Mbps
+  Mean delay:  5.600950 ms
+  Mean jitter:  4.156667 ms
+  Rx Packets: 150
+
+  Serving gNB NodeId: 1
+ RSRP: -52.591230 dBm
+ RSRP factor: 1.000012
+  gNB 1 BWP 0 offered_avg(theoretical)=3640000.000000 bps
+ macAvgBps(actual)=0.000000 bps
+ capacity≈0.000000 bps
+ util=0.000000
+ resourceFactor=1.000000
+  PRBs≈79 used≈0.000000 (0.000000%)
+  Final price (service × RSRP × resources): 0.900011
+  Final price (service X RSRP): 0.900011
+Flow 4 [Low Latency] (1.0.0.2:49156 -> 7.0.0.5:1137) proto UDP
+  Tx Packets: 150
+  Tx Bytes:   34200
+  TxOffered:  0.182400 Mbps
+  Rx Bytes:   34200
+  Throughput: 0.182400 Mbps
+  Mean delay:  3.298093 ms
+  Mean jitter:  0.067619 ms
+  Rx Packets: 150
+
+  Serving gNB NodeId: 0
+ RSRP: -98.946826 dBm
+ RSRP factor: 1.364218
+  gNB 0 BWP 0 offered_avg(theoretical)=6192000.000000 bps
+ macAvgBps(actual)=0.000000 bps
+ capacity≈0.000000 bps
+ util=0.000000
+ resourceFactor=1.000000
+  PRBs≈79 used≈0.000000 (0.000000%)
+  Final price (service × RSRP × resources): 0.409266
+  Final price (service X RSRP): 0.409266
+Flow 5 [Voice] (1.0.0.2:49157 -> 7.0.0.6:1335) proto UDP
+  Tx Packets: 75
+  Tx Bytes:   14100
+  TxOffered:  0.075200 Mbps
+  Rx Bytes:   14100
+  Throughput: 0.075200 Mbps
+  Mean delay:  5.146662 ms
+  Mean jitter:  2.896191 ms
+  Rx Packets: 75
+
+  Serving gNB NodeId: 0
+ RSRP: -66.511689 dBm
+ RSRP factor: 1.000403
+  gNB 0 BWP 0 offered_avg(theoretical)=6192000.000000 bps
+ macAvgBps(actual)=0.000000 bps
+ capacity≈0.000000 bps
+ util=0.000000
+ resourceFactor=1.000000
+  PRBs≈79 used≈0.000000 (0.000000%)
+  Final price (service × RSRP × resources): 0.300121
+  Final price (service X RSRP): 0.300121
+Flow 6 [Voice] (1.0.0.2:49158 -> 7.0.0.7:1336) proto UDP
+  Tx Packets: 75
+  Tx Bytes:   14100
+  TxOffered:  0.075200 Mbps
+  Rx Bytes:   14100
+  Throughput: 0.075200 Mbps
+  Mean delay:  3.525710 ms
+  Mean jitter:  0.145714 ms
+  Rx Packets: 75
+
+  Serving gNB NodeId: 0
+ RSRP: -76.974750 dBm
+ RSRP factor: 1.005459
+  gNB 0 BWP 0 offered_avg(theoretical)=6192000.000000 bps
+ macAvgBps(actual)=0.000000 bps
+ capacity≈0.000000 bps
+ util=0.000000
+ resourceFactor=1.000000
+  PRBs≈79 used≈0.000000 (0.000000%)
+  Final price (service × RSRP × resources): 0.301638
+  Final price (service X RSRP): 0.301638
+Flow 7 [Voice] (1.0.0.2:49159 -> 7.0.0.8:1337) proto UDP
+  Tx Packets: 75
+  Tx Bytes:   14100
+  TxOffered:  0.075200 Mbps
+  Rx Bytes:   14100
+  Throughput: 0.075200 Mbps
+  Mean delay:  3.434283 ms
+  Mean jitter:  0.269523 ms
+  Rx Packets: 75
+
+  Serving gNB NodeId: 1
+ RSRP: -101.096693 dBm
+ RSRP factor: 1.410576
+  gNB 1 BWP 0 offered_avg(theoretical)=3640000.000000 bps
+ macAvgBps(actual)=0.000000 bps
+ capacity≈0.000000 bps
+ util=0.000000
+ resourceFactor=1.000000
+  PRBs≈79 used≈0.000000 (0.000000%)
+  Final price (service × RSRP × resources): 0.987403
+  Final price (service X RSRP): 0.987403
+Flow 8 [Video] (1.0.0.2:49160 -> 7.0.0.9:1536) proto UDP
+  Tx Packets: 449
+  Tx Bytes:   574720
+  TxOffered:  3.065173 Mbps
+  Rx Bytes:   573440
+  Throughput: 3.058347 Mbps
+  Mean delay:  3.909449 ms
+  Mean jitter:  1.315145 ms
+  Rx Packets: 448
+
+  Serving gNB NodeId: 0
+ RSRP: -111.650512 dBm
+ RSRP factor: 1.492336
+  gNB 0 BWP 0 offered_avg(theoretical)=6192000.000000 bps
+ macAvgBps(actual)=0.000000 bps
+ capacity≈0.000000 bps
+ util=0.000000
+ resourceFactor=1.000000
+  PRBs≈79 used≈0.000000 (0.000000%)
+  Final price (service × RSRP × resources): 1.044635
+  Final price (service X RSRP): 1.044635
+Flow 9 [Video] (1.0.0.2:49161 -> 7.0.0.10:1537) proto UDP
+  Tx Packets: 449
+  Tx Bytes:   574720
+  TxOffered:  3.065173 Mbps
+  Rx Bytes:   573440
+  Throughput: 3.058347 Mbps
+  Mean delay:  4.390315 ms
+  Mean jitter:  1.604692 ms
+  Rx Packets: 448
+
+  Serving gNB NodeId: 0
+ RSRP: -45.307400 dBm
+ RSRP factor: 1.000002
+  gNB 0 BWP 0 offered_avg(theoretical)=6192000.000000 bps
+ macAvgBps(actual)=0.000000 bps
+ capacity≈0.000000 bps
+ util=0.000000
+ resourceFactor=1.000000
+  PRBs≈79 used≈0.000000 (0.000000%)
+  Final price (service × RSRP × resources): 0.700001
+  Final price (service X RSRP): 0.700001
+Flow 10 [Video] (1.0.0.2:49162 -> 7.0.0.11:1538) proto UDP
+  Tx Packets: 449
+  Tx Bytes:   574720
+  TxOffered:  3.065173 Mbps
+  Rx Bytes:   573440
+  Throughput: 3.058347 Mbps
+  Mean delay:  2.926509 ms
+  Mean jitter:  0.460244 ms
+  Rx Packets: 448
+
+
+
+  Mean flow throughput: 1.013024
+  Mean flow delay: 3.928482
+
+=== MAC scheduler usage (DL) ===
+
+Total PRBs available per slot for BWP 0: 79
+Total PRB-time available over simulation for BWP 0: 158000.000000 Prb-slots
+
+=== MAC scheduler per-UE downlink quality ===
+
+=== BWP 0 PRB-time summary ===
+ Total PRB-time budget: 158000.000000 PRB-slots (79 PRBs/slot × 2000.000000 slots)
+ Total PRB-time used by all UEs: 0.000000 PRB-slots (0.000000% of budget)
+ Unused PRB-time: 158000.000000 PRB-slots (100.000000%)

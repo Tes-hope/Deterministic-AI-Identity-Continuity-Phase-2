@@ -1,0 +1,5 @@
+Scenario,FailureType,Downtime_s,Throughput_Degradation_%,Latency_Increase_ms,Packet_Loss_%,Verification_Events,Verification_Successes
+Baseline Failure,Duplicate Agents (Split-Brain),11.00,0.00,0.00,6.58,0,0
+Node Crash,Crash + Recovery,2.00,0.00,0.00,0.00,1,1
+Agent Migration,Migration,0.00,0.00,0.00,40.59,1,1
+Process Restart,Restart,0.00,0.00,0.00,38.31,1,1

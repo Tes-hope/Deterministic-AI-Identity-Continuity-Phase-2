@@ -1,0 +1,6 @@
+VERIFICATION EVENT LOG
+=====================
+
+Time: 34s | Verification #1 | Result: SUCCESS | Latency: 8.72245 ms
+Time: 37s | Verification #2 | Result: SUCCESS | Latency: 2.02069 ms
+Time: 42s | Verification #3 | Result: SUCCESS | Latency: 9.36762 ms
