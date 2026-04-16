@@ -270,7 +270,6 @@ ACTIVE → SAFE_MODE → EXPIRED
 
 ## Performance Highlights
 
-- **Zero identity drift**
 - **Deterministic continuity**
 - **Split-brain prevention**
 - **Fast recovery**
@@ -304,7 +303,7 @@ See `LICENSE`
 **ACELOGIC Engineering Team**
 
 Repository:  
-https://github.com/NOVA1000x/ACELOGIC-5G-RAN-Continuity-Test
+https://github.com/Tes-hope/Deterministic-AI-Identity-Continuity-Phase-2
 
 
 
