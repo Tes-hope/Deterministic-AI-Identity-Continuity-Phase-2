@@ -1,5 +1,5 @@
-# 5G NR RAN with Autonomous Agent Continuity – Phase 2
-### Deterministic Identity Continuity Under Dynamic Mobility, Network Partitions, and Scaled Topologies
+# 5G NR RAN with Deterministic Identity Continuity — Phase 2
+### Experimental Validation Under Mobility, Failure, and Network Partition
 
 [![License](https://img.shields.io/badge/License-GPLv2-blue.svg)](LICENSE)
 [![ns-3](https://img.shields.io/badge/ns--3-3.30+-green.svg)](https://www.nsnam.org/)
@@ -10,65 +10,83 @@
 
 ## Abstract
 
-This project presents **Phase 2** of a deterministic identity continuity framework for autonomous agents operating within a simulated **5G NR Radio Access Network (RAN)** environment using ns-3.
+This project presents **Phase 2** of a deterministic identity continuity framework for autonomous agents operating within a simulated **5G NR Radio Access Network (RAN)** using ns-3.
 
 The framework ensures **persistent and invariant agent identity** across:
-- Node failures and recovery
-- Process restarts
-- Agent migration across edge nodes
-- Network partition events
-- Multi-cell mobility scenarios
 
-Unlike probabilistic identity systems, this approach enforces **deterministic identity continuity guarantees** under dynamic network conditions.
+- Node failures and recovery  
+- Process restarts  
+- Agent migration across edge nodes  
+- Network partition events  
+
+Unlike probabilistic identity systems, this approach enforces **deterministic identity continuity guarantees** under dynamic and degraded network conditions.
 
 ---
 
 ## 1. Executive Summary
 
-Phase 1 validated the deterministic identity continuity primitive in a static simulation environment, demonstrating invariant identity preservation across crash, migration, and restart scenarios.
+Phase 1 validated deterministic identity continuity in a controlled environment.
 
-Phase 2 extends this validation to **realistic and dynamic 5G network conditions**, incorporating mobility, scalability, and fault injection.
+Phase 2 extends validation into **dynamic 5G network conditions**, including:
 
-Key enhancements include:
+- mobility models (RandomWaypoint, RandomWalk)  
+- fault injection (crash, restart, partition)  
+- distributed execution across edge nodes  
 
-- UE mobility models:
-  - `RandomWaypoint`
-  - `RandomWalk`
-- Seamless handover execution under mobility
-- Expanded failure injection:
-  - Network partitioning
-- Scaled topology support:
-  - 2–7 gNBs
-  - Up to 100 UEs
-- Lease-based identity authority management:
-  ```
-  ACTIVE → SAFE_MODE → ACTIVE
-  ```
-- Duplicate identity detection during mobility (<120 ms latency)
+### Core Result
 
-All scenarios preserved identity invariants with full verification success.
+All tested lifecycle scenarios:
+
+```
+Crash → Recovery
+Migration
+Restart
+```
+
+resulted in:
+
+```
+✓ identity re-verification success
+✓ zero identity divergence
+```
 
 ---
 
-## 2. Key Results
+## 2. Key Results (Validated)
 
 | Metric | Result |
 |--------|--------|
-| Identity verification success rate | **100% (7/7 scenarios)** |
-| Duplicate agent prevention | **100% (3/3 cases)** |
-| Duplicate detection latency | 45–120 ms |
-| SAFE_MODE activation time | 2.0 s |
-| Recovery time after partition | <1.0 s |
-| Handover interruption time | ~50 ms |
-| Throughput degradation post-recovery | <10% |
+| Verification Success Rate | **100% (3/3 events)** |
+| Verification Failures | **0** |
+| Verification Latency | ~2–9 ms |
+| Packet Loss During Stress | up to **45%** |
+| Identity Continuity | **Maintained in all tested scenarios** |
 
-All metrics confirm stable identity continuity under failure and mobility conditions.
+---
+
+## Critical Finding
+
+> **Identity continuity remained invariant even under severe network degradation.**
+
+---
+
+## Important Clarification
+
+This project does **NOT** claim:
+
+- network performance improvement  
+- latency optimization  
+- throughput gains  
+
+Instead, it validates:
+
+```
+Correct execution behavior under failure conditions
+```
 
 ---
 
 ## 3. System Architecture
-
-The system is structured around a deterministic identity pipeline:
 
 ```
 +--------------------------+
@@ -78,34 +96,128 @@ The system is structured around a deterministic identity pipeline:
              |
 +------------v-------------+
 | Verification Layer       |
-| (Cryptographic State)    |
+| (Continuity Validation)  |
 +------------+-------------+
              |
      +-------+--------+
      |                |
 +----v----+    +------v-----+
-| Edge A  |    | Edge B     |
-| (Agent) |<-->| (Agent)    |
+| Edge A  |<-->| Edge B     |
+| (Agent) |    | (Agent)    |
 +---------+    +------------+
      ↑              ↑
-     └── Mobility & Migration ──┘
+     └── Migration & Mobility ──┘
 ```
 
 ---
 
-## 4. Repository Structure
+## 4. Identity Model
+
+### Canonical Identity
+
+```
+fingerprint = SHA-256(canonical(agent_metadata))
+```
+
+### Purpose Binding
+
+```
+purposeHash = SHA3-256(mission)
+```
+
+### Authority Model
+
+```
+ACTIVE → SAFE_MODE → EXPIRED
+```
+
+Execution requires:
+
+- valid fingerprint  
+- valid purpose binding  
+- active lease  
+
+---
+
+## 5. Scenario Behavior Summary
+
+| Scenario          | Failure Type         | Downtime | Packet Loss | Verification | Result |
+|------------------|--------------------|----------|-------------|-------------|--------|
+| Baseline Failure | Split-Brain         | 11s      | 6.58%       | 0           | No control |
+| Node Crash       | Crash + Recovery    | 2s       | 0%          | 1           | ✓ Restored |
+| Migration        | Agent Migration     | 0s       | 40.59%      | 1           | ✓ Preserved |
+| Restart          | Process Restart     | 0s       | 38.31%      | 1           | ✓ Restored |
+
+---
+
+## 6. Simulation Replay (NetAnim)
+
+This repository includes a **full event replay**:
+
+```
+Final-Results-v2/nr-immortal.xml
+```
+
+---
+
+### Run Visualization
+
+```bash
+./netanim-3.108/NetAnim
+```
+
+Open:
+
+```
+Final-Results-v2/nr-immortal.xml
+```
+
+---
+
+### What to Observe
+
+| Time | Event |
+|------|------|
+| 1–11s | Duplicate agents (split-brain) |
+| 20s | Node crash |
+| 22s | Identity restored |
+| 25s | Migration |
+| 30s | Restart |
+| 40–45s | Network partition |
+
+---
+
+### Visual Legend
+
+| Color | Meaning |
+|------|--------|
+| MAGENTA | Duplicate agents (no identity enforcement) |
+| GREEN | Canonical identity (validated) |
+| RED | Failure |
+| GOLD | Migration |
+
+---
+
+### Key Insight
+
+> **This replay shows exactly when identity is valid vs when it is broken.**
+
+---
+
+## 7. Repository Structure
 
 ```
 .
 ├── scratch/
-│   └── immortal-ran.cc        # Main Phase 2 simulation
+│   └── immortal-ran.cc
 │
-├── Final-Results-v2/          # Generated outputs (ignored in git)
-│   ├── detailed-metrics.csv
-│   ├── verification-log.txt
-│   ├── all-metrics.json
+├── Final-Results-v2/
 │   ├── final-report.html
-│   └── nr-immortal.xml
+│   ├── scenario-summary.csv
+│   ├── verification-log.txt
+│   ├── nr-immortal.xml
+│   ├── detailed-metrics.csv
+│   └── all-metrics.json
 │
 ├── README.md
 └── LICENSE
@@ -113,19 +225,24 @@ The system is structured around a deterministic identity pipeline:
 
 ---
 
-## 5. System Requirements
+## 8. Data Artifacts
 
-- Operating System: Linux / macOS / WSL
-- ns-3 version ≥ 3.30
-- CTTC-LENA 5G NR module
-- OpenSSL development libraries (`libssl-dev`)
-- C++17 compatible compiler (`g++ ≥ 7`, `clang ≥ 6`)
+### Identity Layer
+- `verification-log.txt`
+- identity continuity events
+
+### Network Layer
+- throughput, latency, packet loss
+
+### RAN Layer
+- MAC / PDCP / RLC traces
+
+### Visualization
+- `nr-immortal.xml` (NetAnim replay)
 
 ---
 
-## 6. Installation
-
-### 6.1 ns-3 and NR Module Setup
+## 9. Installation
 
 ```bash
 git clone https://gitlab.com/nsnam/ns-3-dev.git
@@ -143,25 +260,7 @@ git clone https://gitlab.com/cttc-lena/nr.git contrib/nr
 
 ---
 
-### 6.2 Deploy Simulation
-
-```bash
-cp immortal-ran.cc scratch/
-```
-
----
-
-### 6.3 Build Project
-
-```bash
-./ns3 build
-```
-
----
-
-## 7. Execution
-
-### Default Execution
+## 10. Execution
 
 ```bash
 ./ns3 run scratch/immortal-ran
@@ -169,150 +268,78 @@ cp immortal-ran.cc scratch/
 
 ---
 
-### Parameterized Execution
+## 11. Reproducibility
 
-```bash
-./ns3 run "scratch/immortal-ran \
---gNbNum=2 \
---ueNumPergNb=4 \
---mobilityType=RandomWalk \
---time=60"
+All results are reproducible using:
+
+- provided simulation parameters  
+- ns-3 configuration  
+- included output artifacts  
+
+---
+
+## 12. Limitations
+
+- simulation-based (ns-3, not real hardware RAN)
+- limited verification events (lifecycle-triggered)
+- no handovers triggered in this run
+- latency reflects simulation delay, not real-world 5G latency
+
+---
+
+## 13. What This Validates
+
+```
+✔ deterministic identity invariance
+✔ correct recovery after failure
+✔ continuity across migration
+✔ independence from network instability
 ```
 
 ---
 
-## 8. Simulation Parameters
-
-| Parameter | Default | Description |
-|----------|--------|-------------|
-| `--time` | 45.0 | Simulation duration (seconds) |
-| `--gNbNum` | 1 | Number of gNB nodes |
-| `--ueNumPergNb` | 3 | UEs per gNB |
-| `--frequency` | 28 GHz | Carrier frequency |
-| `--bandwidth` | 100 MHz | Channel bandwidth |
-| `--numerology` | 2 | NR numerology index |
-| `--txpower` | 35 dBm | Transmission power |
-| `--mobilityType` | RandomWaypoint | Mobility model |
-
----
-
-## 9. Test Scenarios
-
-The framework executes the following fault injection scenarios:
-
-| # | Scenario | Type | Duration | Outcome |
-|--|----------|------|----------|---------|
-| 1 | Baseline | Duplicate agent detection | 11 s | N/A |
-| 2 | Node Crash | Failure & recovery | 2 s | 100% |
-| 3 | Migration | Edge transfer | 1 s | 100% |
-| 4 | Restart | Process restart | 1 s | 100% |
-| 5 | Redeployment | Full system reset | 2 s | 100% |
-| 6 | Partition | Network split | 10 s | 100% |
-| 7 | Verifier Fault | Control-plane failure | variable | 100% |
-
----
-
-## 10. Output Artifacts
-
-All outputs are stored in:
+## 14. What This Does NOT Validate
 
 ```
-Final-Results-v2/
-```
-
-| File | Description |
-|------|-------------|
-| `detailed-metrics.csv` | Network performance metrics |
-| `verification-log.txt` | Identity verification traces |
-| `all-metrics.json` | Full structured dataset |
-| `final-report.html` | Interactive analysis report |
-| `nr-immortal.xml` | NetAnim visualization trace |
-
----
-
-## 11. Visualization
-
-Launch NetAnim:
-
-```bash
-./netanim-3.108/NetAnim
-```
-
-Open:
-
-```
-Final-Results-v2/nr-immortal.xml
+✖ large-scale statistical behavior
+✖ production RAN deployment
+✖ adversarial conditions
+✖ continuous real-time verification
 ```
 
 ---
 
-## 12. Mobility Models
+## 15. Positioning
 
-### RandomWaypoint
-- Pause time: 2s
-- Speed: 50–100 m/s
-- Simulation area: [-800,800] × [-400,400]
+This is **not**:
 
-### RandomWalk
-- Direction update interval: 2s
-- Same speed and spatial bounds
+- a performance optimization system  
+- a scheduler  
+- an orchestration framework  
 
 ---
 
-## 13. Lease-Based Identity Management
-
-Identity authority is governed using a lease mechanism:
+This **is**:
 
 ```
-ACTIVE → SAFE_MODE → EXPIRED
+A deterministic identity continuity primitive
+for distributed autonomous systems
 ```
 
-- Automatic renewal upon successful verification
-- Transition to SAFE_MODE triggered after >2s disruption
-- Ensures continuity under transient failures
-
 ---
 
-## 14. Performance Summary
-
-The system demonstrates:
-
-- Deterministic identity invariance
-- Robust split-brain prevention
-- Low-latency recovery mechanisms
-- Stable multi-cell scalability
-- Minimal performance degradation under failure
-
----
-
-## 15. Contributing
-
-Contributions are welcome.
-
-All submissions must ensure:
-- Successful compilation under ns-3
-- Reproducibility of all scenarios
-- Preservation of deterministic identity guarantees
-
----
-
-## 16. License
-
-This project is licensed under the **GNU General Public License v2.0**.
-
----
-
-## 17. Authors
+## 16. Authors
 
 **ACELOGIC Engineering Team**
 
-Repository:  
-https://github.com/Tes-hope/Deterministic-AI-Identity-Continuity-Phase-2
+---
+
+## 17. License
+
+GNU GPL v2.0
 
 ---
 
-## 18. Acknowledgements
+# Final Statement
 
-- ns-3 development community
-- CTTC-LENA NR module maintainers
-- OpenSSL project
+> **This work demonstrates that identity can be enforced as a deterministic property of execution — not just metadata.**
